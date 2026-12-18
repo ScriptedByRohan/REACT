@@ -1,0 +1,90 @@
+        STAGE 3 (REACT HOOKS)
+--------------------------------------------------------
+    1.useEffect
+
+useEffect is used to create side effect in react useEffect runs after the react has rerender and updated the DOM 
+in React component re-render when there is change in the state or props, but sometime we need to perform , but sometime we need to perform tasks outside the normal rendering process .example , 'fetching data from an API ', 'updating the browser document title' , 'setting timers' , 'listening to browser events' , 'connecting to external service' these are called "side effect" . useEffect allows us to handle these side effects.
+
+  useEffect(() => {
+      document.title = `count : ${count}`;
+      // inside this function are the side effects that we want to React to execute
+      console.log("useEffect executed")
+    }),[count]; 
+    // this is the dependency array this tells React when the effects should execute again
+
+here in this code if we had [] insted of [count] than react does not need to rerun the effect due to changing dependencies. It runs after the initial mount
+
+--------------------------------------------------------
+
+    2. useEffect cleanup funcion
+
+"cleanup" one of the important react concept
+Suppose we start a timer when a component appears. What happens if the component disappears but the timer is still running? We should stop that timer.That's where the cleanup function comes in.
+
+cleanup function is a funcion returned from useEffect 
+    useEffect(() => {
+        //effect logic
+        return () => {
+            //cleanup logic
+        };
+    },[]);
+
+react call the cleanup function before running the effect again when its dependencies change , when the component unmounts
+
+"mount" means component appears on the screen for th first time.
+"unmount" component is removed from the screen
+so like imagine we navigate from one page to another
+    1. Without cleanup
+        1. You open Dashboard → Timer starts.
+        2. You navigate to Profile → Dashboard disappears, but timer keeps running.
+        3. You return to Dashboard → A new timer starts.
+        4. Now two timers are running simultaneously!
+    2. With cleanup
+        1. You open Dashboard → Timer starts.
+        2. You navigate to Profile → Dashboard unmounts.
+        3. Cleanup executes → Previous timer stops.
+        4. You return to Dashboard → A new timer starts.
+        5. Only one timer is running.
+
+useEffect handles side effects
+setInterval repeatedly executes a function
+clearInterval stops the interval
+cleanup prevents unnecessary background work
+dependencies determines when an effect needs to run again 
+
+    3. API fetching with useEffect
+we need to fetch data from backend for fetching users ,displaying products , loading task lists , fetching Dashboard statistics
+
+- fetch() 
+it sends an HTTP request to the API 
+
+--------------------------------------------------------
+    3. useRef
+
+useRef is a react hook thats lets us store a value which persists(remains unchanged) between renders without triggering a re-render whenthat value changes, It returns an object
+
+const myRef = useRef(initialValue);
+
+//it returns
+{
+    current : initialValue
+}
+
+we can access or update the stored value using .current
+
+useRef is used to access the dom element and used to store values between renders
+
+const [count, setCount] = useState(0);
+setCount(count + 1);
+React re-renders the component, meaning React runs the component function again and updates the UI where necessary.
+useState	          |  useRef
+Stores values	      | Stores values
+Updating triggers     | re-render	Updating doesn't - trigger re-render
+Used for UI data	  | Used for values that don't need - to update UI
+
+we can use "useRef" to remember a value from the previous render
+--------------------------------------------------------
+    4. useMemo
+
+it is used to cache the result of a calculation between renders, suppose you have a function that perform an expensive calculation. every time your component re-renders, that calculation may execute again. "useMemo" helps avoid repeating that calculation when its dependencies haven't changed it help prevent unnecessary calculation.
+    
