@@ -1,0 +1,149 @@
+        STAGE 1
+--------------------------------------------------------
+    1. understanding react 
+
+react is a js library used to build UI, example consider a website containig navbar , login form , profile section etc. 
+
+normally we use html css js to create these elements but imagine we have a shopping cart whenever the user adds a product we need to update the cart info on the screen with normal js we might manually find html element and update their content , react makes this easier by allowing us to build UI using reusable components and automatically update the UI when the relevant data changes (React help to update the UI automatically when the data arrives , like a friend request on instagram you get the information displayed right on time this is because react maintains a state , reat automatically rerender the related UI but how react know that the new request arrived this is due to the --websocket-- )
+A "WebSocket" is a continuous, two-way communication tunnel between a user's browser (like your React app) and a backend server. Unlike standard web requests where the browser has to ask for updates, WebSockets allow the server and browser to send messages to each other instantly at any time. 
+
+npm create vite@latest react-learning
+npm run dev
+
+directory structure :
+
+react-learning/
+ node_modules/
+ public/
+ src/
+    App.jsx (main react components)
+    main.jsx (entry point that renders react into html)
+    App.css (styling for app)
+    index.css (global CSS)
+ index.html(html page where react get mounted)
+ package.json
+
+ -------------------------------------------------------
+
+    2. JSX 
+
+javascript XML it allow us to write normal html ike syntax inside javascript
+
+const elemet = document.createElement("h1");
+element.textContent = "hello"
+
+in react jsx:
+const element = <h1>Hello</h1>
+
+Important JSX rules:
+- return one parent element
+- use className insted of class
+- js expression go inside the curley bracket
+
+--------------------------------------------------------
+
+    3. components
+
+They are reusable piece of UI. like in task manager we had navbar, taskcard, tasklist , footer . insted of writting everything inside one huge component we divide the UI into smaller component , 
+1. Component names should start with a capital letter (Navbar, not navbar).
+2. You can reuse the same component multiple times.
+3. Components can accept data through props (we'll learn this next).
+
+--------------------------------------------------------
+    4. props
+
+props means properties, it allow us to pass data from one component to a child component , it is like passing argument to a funcion 
+
+--------------------------------------------------------
+    5. Rendering lists
+
+why we use map() in React? we can store our task in array and use javascript's map() method to generate components
+
+--------------------------------------------------------
+    6. Conditional Rendering
+
+it means displaying differen UI depending on a condition.
+--------------------------------------------------------
+
+        STAGE 2 (React state and events)
+
+--------------------------------------------------------
+    1. Event Handling 
+
+in js 
+const button = document.querySelector("button");
+button.addEventListener("click", function(){
+    alert("button clicked");
+})
+
+in react we handle event differently like this 
+function handleClick() {
+  alert("Button clicked!");
+}
+
+function App(){
+  return(
+    <div>
+      <h1>React events</h1>
+      <button onClick={handleClick}>
+        click me
+      </button>
+    </div>
+  );
+}
+export default App;
+
+if some values are passed then we do this way 
+function handleDelete(id) {
+    console.log("Deleting task:", id);
+}
+
+return (
+    <button onClick={() => handleDelete(5)}>
+        Delete
+    </button>
+);
+
+onClick : mouse click
+onChange : input value changes
+onSubmit : form submission
+onMouseOver : mouse moves over element
+onKeyDown : Keyboard key presses
+
+--------------------------------------------------------
+    2. usestate
+
+suppose a button is there on which when we click the value increases but changing that normal js variable doesnot tell react that it needs to render the component again this is where "usestate" comes in.
+
+"usestate" is a react hook that allow a component to store information and update its UI when that information changes
+
+"hook" is a special react function that lets us to use React feature inside your component
+
+const [state, setState] = useState(initialValue);
+
+--------------------------------------------------------
+    2. updating arrays and objects
+
+this is where useState becomes particularly useful in real applications
+here in this it is crucial to use ...prev user while updating because think of this as an anlogy if there is some information on the page and i want to update that then i have to add all previous into no next page and then write the updated one 
+for that we use "..." spreading operator and store it into the prev something then update it 
+
+--------------------------------------------------------
+    3. Forms and controlled inputs
+
+<input type="text" placeholder="Enter task"> this was in html but this is not same with react and all
+
+import { useState } from "react";
+
+function App() {
+    const [title, setTitle] = useState("");
+    return (
+        <div>
+            <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Enter task"/>
+            <p>You entered: {title}</p>
+        </div>
+    );
+}
+export default App;
+
+- Handling form submission
