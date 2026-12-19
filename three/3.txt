@@ -47,3 +47,60 @@ withCredentials: true → Allows cross-origin requests to send and receive cooki
 we use react-router-dom to use react router
 react router allow us to navigate between diff pages without reloading the entire application 
 React Router allows us to navigate between different pages without reloading the entire application.
+
+--------------------------------------------------------
+        STAGE 5 REACT ECOSYSTEM
+
+PART 1 - REACT Router
+
+1. why do we need react router:
+
+normally react applications are songlpage applications suppose your application has home , login  , dashboard , tasks , profile . Without routing you might use state to switch between components
+
+        import { StrictMode } from 'react'
+        import { createRoot } from 'react-dom/client'
+        import {BrowserRouter} from 'react-router-dom';
+        import App from './App.jsx'
+        import './index.css'
+        createRoot(document.getElementById('root')).render(
+        <StrictMode>
+            <BrowserRouter>
+            <App />
+            </BrowserRouter>
+        </StrictMode>
+        )
+
+there strict mode is used to find the potential error in code 
+
+react components are js functions. but how do they actually appear on the browser ? there "createRoot" comes in It creates a react root which is the starting point where react manages and renders your application UI inside the DOM.
+
+BrowserRouter this comes from react router it enables routing in your react application, it provide routing functionality to components inside it. it also uses the browser's history API to manage navigation and URL changes.
+
+App is also a react componenst it's generally the main component that contains the structure of your application. 
+
+    2. Link and NavLink
+
+Insted of using normal anchort tags for internal navigation use Link or NavLink . Link  navigate to another route , NavLink also tells us whether the route is currently active or not so accordingly we could style that thing
+
+ <NavLink to="/" end style={getStyle}>Home</NavLink> 
+{/* here to defines which link should Navlink route to  */}
+           
+useNavigate : navigate through javascript, sometime you dont want a link you want to navigate after an operation , such as successful login or task creatin           
+
+URL parameter - "useParams" like /tasks/101 it is used to helps you get the ID so you can fetch the correct task from your backend.
+
+    3. Nested routes and layouts
+
+imagine a dashboard contains a sidebar and different sections:
+/dashboard
+/dashboard/tasks
+/dashboard/profile
+
+You dont want to repeat the sidebar in every componet. React Router provides Outlet to render child routes indise a common layouts
+"Outlet" is a placeholder where different child pages appear without changing the common layout.
+
+---------------------------------------------------------
+    2.  Context API
+
+it is used to share the data between the components without passing props manually through every level Common use : Authentication , theme , language , application setting 
+this prevent prop drilling  

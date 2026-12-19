@@ -1,4 +1,5 @@
 import {Navigate, Outlet} from "react-router-dom";
+import useAuth from "../components/Auth"
 function ProtectedRoute({isAuthenticatd}){
     if(!isAuthenticatd){
         return <Navigate to = "/login" replace/>;
