@@ -3,6 +3,7 @@
     1.useEffect
 
 useEffect is used to create side effect in react useEffect runs after the react has rerender and updated the DOM 
+side affect are task that happens outside normal UI rendering
 in React component re-render when there is change in the state or props, but sometime we need to perform , but sometime we need to perform tasks outside the normal rendering process .example , 'fetching data from an API ', 'updating the browser document title' , 'setting timers' , 'listening to browser events' , 'connecting to external service' these are called "side effect" . useEffect allows us to handle these side effects.
 
   useEffect(() => {
@@ -62,18 +63,14 @@ it sends an HTTP request to the API
     3. useRef
 
 useRef is a react hook thats lets us store a value which persists(remains unchanged) between renders without triggering a re-render whenthat value changes, It returns an object
-
 const myRef = useRef(initialValue);
-
 //it returns
 {
     current : initialValue
 }
 
 we can access or update the stored value using .current
-
 useRef is used to access the dom element and used to store values between renders
-
 const [count, setCount] = useState(0);
 setCount(count + 1);
 React re-renders the component, meaning React runs the component function again and updates the UI where necessary.
@@ -87,4 +84,37 @@ we can use "useRef" to remember a value from the previous render
     4. useMemo
 
 it is used to cache the result of a calculation between renders, suppose you have a function that perform an expensive calculation. every time your component re-renders, that calculation may execute again. "useMemo" helps avoid repeating that calculation when its dependencies haven't changed it help prevent unnecessary calculation.
-    
+
+--------------------------------------------------------
+    5. useCallback
+
+useCallback is used to catch the function definition between renders 
+like suppose react render one fuction again and again which have no difference so to overcome that we use "useCallback" here first function is rendered and then for another rerender react check dependencies and if there is any change it will rerender that function or else if will pass the refernce
+
+const memoizedFunction = useCallback(()=>{
+    //fnc logic
+},[dependencies]);
+
+--------------------------------------------------------
+    6. custom hooks
+
+a custome hook is simply js function that lets us reuse stateful logic between multiple components , if we have 3 files they use same logic insted of that we create a hook and use that on all insted of writting then repeatedly, we can create a custom hook and reuse it.
+
+--------------------------------------------------------
+    7. React component lifecycle
+
+every react component goes through three main phases during its existence.
+    - Mounting : component is created and displayed on the screen for the first time
+    - updating : component re-renders because its state or props change
+    - unmounting : component is removed from the screen
+
+
+- parent and child lifecycle:
+suppose app renders Dashboard and Dashboard renders Profile , when these components are initially mounted their effects run from the innermost child towards the parent 
+App
+ └── Dashboard
+      └── Profile
+        
+when these components are initially monunted their effects run from the innermost child towards the parent 
+child runs first than the parent
+when the entire tree is removed their effect cleanups run in parent-to-child order, this is useful when managing subscription , timer

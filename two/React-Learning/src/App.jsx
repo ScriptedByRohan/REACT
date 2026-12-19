@@ -223,68 +223,110 @@
 // export default App;
 
 
-import { useState, useMemo } from "react";
+// import { useState, useMemo } from "react";
 
-const products = [
-  { id: 1, name: "Laptop", price: 50000 },
-  { id: 2, name: "Mobile", price: 20000 },
-  { id: 3, name: "Keyboard", price: 1500 },
-  { id: 4, name: "Mouse", price: 800 },
-  { id: 5, name: "Monitor", price: 12000 },
-  { id: 6, name: "Headphones", price: 2500 }
-];
+// const products = [
+//   { id: 1, name: "Laptop", price: 50000 },
+//   { id: 2, name: "Mobile", price: 20000 },
+//   { id: 3, name: "Keyboard", price: 1500 },
+//   { id: 4, name: "Mouse", price: 800 },
+//   { id: 5, name: "Monitor", price: 12000 },
+//   { id: 6, name: "Headphones", price: 2500 }
+// ];
 
-function App() {
-  const [search, setSearch] = useState("");
-  const [count, setCount] = useState(0);
+// function App() {
+//   const [search, setSearch] = useState("");
+//   const [count, setCount] = useState(0);
+//   console.log("Component rendered");
+//   const filteredProducts = useMemo(() => {
+//     console.log("Filtering products...");
 
-  console.log("Component rendered");
+//     return products.filter((product) => //product.filer check every product , includes checks wether the prductname contains the seach text it returns the array containing matching productts, usememo remembers that resulting array.
+//       product.name.toLowerCase().includes(search.toLowerCase())
+//     );
+//   }, [search]); //here search because filtering depends on the seacrch value, if search 
 
-  const filteredProducts = useMemo(() => {
-    console.log("Filtering products...");
+//   const totalPrice = useMemo(() => {
+//     console.log("Calculating total price...");
 
-    return products.filter((product) =>
-      product.name.toLowerCase().includes(search.toLowerCase())
-    );
+//     return filteredProducts.reduce(
+//       (total, product) => total + product.price,
+//       0
+//     );
+//   }, [filteredProducts]);
 
-  }, [search]);
+//   return (
+//     <div>
+//       <h1>Product Search</h1>
+//       <input
+//         type="text"
+//         placeholder="Search products..."
+//         value={search}
+//         onChange={(e) => setSearch(e.target.value)}
+//       />
+//       <button onClick={() => setCount(count + 1)}>
+//         Re-render: {count}
+//       </button> 
+//       <h2>Products</h2>
+//       {filteredProducts.map((product) => (
+//         <div key={product.id}>
+//           {product.name} - ₹{product.price}
+//         </div>
+//       ))}
 
-  const totalPrice = useMemo(() => {
-    console.log("Calculating total price...");
+//       <h3>Total Price: ₹{totalPrice}</h3>
+//     </div>
+//   );
+// }
 
-    return filteredProducts.reduce(
-      (total, product) => total + product.price,
-      0
-    );
+// export default App;
 
-  }, [filteredProducts]);
+// import { useState,useCallback } from "react";
+// import Button from "./components/button";
+// function App(){
+//   const [count, setCount] = useState(0);
+//   const [name, setName] = useState("react");
 
-  return (
+//   console.log("Parent rendered");
+
+//   const increaseCount = useCallback(() => {
+//     setCount((prev) => prev + 1);
+//   }, []);// here in this function without the call back the child is also called 
+
+//   return (
+//     <div>
+//       <h1>useCallback Practice</h1>
+
+//       <h2>Count: {count}</h2>
+
+//       <Button onClick={increaseCount}>
+//         Increase Count
+//       </Button>
+
+//       <hr />
+
+//       <h2>Name: {name}</h2>
+
+//       <button onClick={() => setName("MongoDB")}>
+//         Change Name
+//       </button>
+//     </div>
+//   );
+// }
+// export default App;
+
+import useToggle from "./hooks/useToggle";
+function App(){
+  const[isVisible , toggleVisibility] = useToggle(false);
+  
+  return(
     <div>
-      <h1>Product Search</h1>
-
-      <input
-        type="text"
-        placeholder="Search products..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-      />
-
-      <button onClick={() => setCount(count + 1)}>
-        Re-render: {count}
+      <h1>custom hook</h1>
+      <button onClick={toggleVisibility}>
+        {isVisible ? "HIDE" : "SHOW"}
       </button>
-
-      <h2>Products</h2>
-
-      {filteredProducts.map((product) => (
-        <div key={product.id}>
-          {product.name} - ₹{product.price}
-        </div>
-      ))}
-
-      <h3>Total Price: ₹{totalPrice}</h3>
+      {isVisible && <h2>Hello! I am visible</h2>}
     </div>
-  );
+  )
 }
-
 export default App;

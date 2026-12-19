@@ -1,0 +1,49 @@
+        STAGE 4
+--------------------------------------------------------
+    1. understanding APIs in React
+react need to interact with the api so that it can update the frontend
+suppose a user ones the task dashboard
+- react requests the user's tasks from Mongodb
+- express receives the request
+- express fetches the tasks from Mongodb
+- mongodb returns the data
+- express sends a response to react
+- react displays the tasks
+this is api integration
+
+API is application programming interface API (Application Programming Interface) is a communication interface that allows two software applications to communicate with each other. It allows the frontend to request data or perform operations on the backend.
+
+-Fetch API : Making request from React
+js provides a build-in function called fetch(), we can use it to communicate with API
+https://jsonplaceholder.typicode.com/users //this is the API it returns sample user information.
+
+fetch is used to make an HTTP request
+
+--------------------------------------------------------
+    2. Authentication in React
+
+how authentication works when reat is the frontend, imageine task manage 
+    user open the application 
+    user enter email and password
+    react sends login information to express
+    express verifies the credentials
+    express generate a Jwt
+    browser stores the authentication cookie
+    user can access the daskboard
+
+What does React need to do?
+React needs to:
+    - Send login credentials.
+    - Receive the server response.
+    - Know whether the user is authenticated.
+    - Redirect the user to the dashboard.
+    - Prevent unauthenticated users from accessing protected pages.
+
+withCredentials: true → Allows cross-origin requests to send and receive cookies.
+
+--------------------------------------------------------
+    3. protected routes in react
+
+we use react-router-dom to use react router
+react router allow us to navigate between diff pages without reloading the entire application 
+React Router allows us to navigate between different pages without reloading the entire application.
